@@ -50,24 +50,23 @@ Run the unit and contract tests from this skill directory with Node 18+:
 node --test scripts/controller.test.mjs
 ```
 
-## Local Simulation and Profiling Workflow
+## Verification and Server-Side Scrimmage Workflow
 
-Download the official deterministic simulator (`arena-sim.mjs`) and test runner (`local-test.mjs`) into a temporary working folder outside your git repo, then verify across all three Season 3 map families before uploading:
+Keep all local verification strictly inside the pinned repository without downloading or executing unpinned remote scripts:
 
-```bash
-curl -fsSLO https://api.battle.training/sdk/arena-sim.mjs
-curl -fsSLO https://api.battle.training/sdk/local-test.mjs
+1. **Local contract and unit tests (offline, zero external downloads):**
+   ```bash
+   node --test scripts/controller.test.mjs
+   ```
+   Verifies draft budget legality, Q16.16 integer order bounds, class-8 building navigation, friendly-fire gating, anti-air filtering, artillery evasion, and malformed-input handling inside `node:vm`.
 
-node local-test.mjs path/to/controller.js --rules s3 --family nature --seeds 10 --vs house-starter,brawler,holder,hunter --profile
-node local-test.mjs path/to/controller.js --rules s3 --family city   --seeds 10 --vs house-starter,brawler,holder,hunter --profile
-node local-test.mjs path/to/controller.js --rules s3 --family bridge --seeds 10 --vs house-starter,brawler,holder,hunter --profile
-```
-
-Check four signals in the output before uploading:
-- **Tick errors:** `0` thrown exceptions.
-- **Refused orders:** `0` refused order parts (`o.lastRefused`).
-- **Urban building blocks:** low building/corner block rate on `--family city` and `--family bridge`.
-- **CPU budget (`--profile`):** Node runs roughly 15–20× faster than QuickJS; keep Node `hello()` under `80 ms` and `tick()` p99 under `0.8 ms`.
+2. **Server-side smoke test and unrated scrimmages (sandboxed on battle.training):**
+   - Upload a candidate controller via the MCP `upload_version` tool (or `POST /api/bots/<bot>/versions`) — the arena automatically runs its server-side QuickJS smoke suite across Nature, City, and Bridge maps and rejects failing versions with exact error diagnostics before activating them.
+   - Run unrated test sets against house or ladder opponents via the MCP `scrimmage` tool (`bot`, `vs`, optional `seed`) and inspect deterministic replays (`get_match`) for four signals:
+     - **Tick errors:** `0` thrown exceptions.
+     - **Refused orders:** `0` refused order parts (`o.lastRefused`).
+     - **Urban building blocks:** low building/corner block rate on City and Bridge seeds.
+     - **CPU budget:** keep `hello()` fast and per-tick work well inside the QuickJS ~10 ms budget.
 
 ## Upload and Ladder Verification Workflow
 
