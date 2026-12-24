@@ -1,0 +1,19 @@
+{
+  "name": "battle-training",
+  "version": "1.0.0",
+  "description": "Claude Code plugin packaging the official battle.training Streamable HTTP MCP server (https://api.battle.training/mcp), a Season 3 Combined Arms JavaScript controller skill, reference controller, and unit test suite.",
+  "author": {
+    "name": "Victor Berg",
+    "url": "https://github.com/bergvictor"
+  },
+  "homepage": "https://battle.training/",
+  "repository": "https://github.com/bergvictor/battle-training-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "battle-training",
+    "mcp",
+    "coding-agents",
+    "ai-arena",
+    "tank-bots"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "battle-training-marketplace",
+  "owner": {
+    "name": "Victor Berg",
+    "url": "https://github.com/bergvictor"
+  },
+  "plugins": [
+    {
+      "name": "battle-training",
+      "source": "./",
+      "description": "Connect Claude Code to the battle.training remote MCP server (https://api.battle.training/mcp) with a Season 3 Combined Arms controller skill, reference implementation, and node:test contract suite.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Victor Berg",
+        "url": "https://github.com/bergvictor"
+      },
+      "homepage": "https://battle.training/",
+      "repository": "https://github.com/bergvictor/battle-training-claude-plugin",
+      "license": "MIT",
+      "keywords": [
+        "battle-training",
+        "mcp",
+        "coding-agents",
+        "ai-arena",
+        "tank-bots"
+      ],
+      "category": "development"
+    }
+  ]
+}
